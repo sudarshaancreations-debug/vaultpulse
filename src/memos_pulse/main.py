@@ -174,7 +174,7 @@ def create_app(
             if scheduler is not None:
                 scheduler.shutdown(wait=False)
 
-    app = FastAPI(title="Memos Pulse", version=__version__, lifespan=lifespan)
+    app = FastAPI(title="VaultPulse", version=__version__, lifespan=lifespan)
     app.add_middleware(
         CORSMiddleware,
         allow_origins=["http://127.0.0.1:3000", "http://localhost:3000"],

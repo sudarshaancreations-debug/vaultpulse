@@ -1,4 +1,4 @@
-# Memos Pulse v1.0
+# VaultPulse v1.0
 
 Automated AI digests, bidirectional Obsidian/Markdown vault sync with visual conflict resolution, custom tag-driven webhook workflows, and a Bright Light-Mode Apple Liquid Glass dashboard for [usememos/memos](https://github.com/usememos/memos) (v26.10+ / v26.12+).
 
@@ -18,7 +18,8 @@ Automated AI digests, bidirectional Obsidian/Markdown vault sync with visual con
 ### 1. Backend Setup
 
 ```bash
-cd memos-pulse
+git clone https://github.com/<your-username>/vaultpulse.git
+cd vaultpulse
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -e ".[dev]"
@@ -38,16 +39,16 @@ MEMOS_WEBHOOK_PRIVATE_NETWORK_ALLOWLIST=127.0.0.1
 
 ```bash
 # Start FastAPI webhook receiver, APScheduler, and live vault watcher on 127.0.0.1:8788
-memos-pulse serve --config config.yaml --port 8788
+vaultpulse serve --config config.yaml --port 8788
 
 # Run a one-off bidirectional sync with your Obsidian vault
-memos-pulse sync --vault ~/Documents/Obsidian/Memos --once
+vaultpulse sync --vault ~/Documents/Obsidian/Memos --once
 
 # Generate a daily digest (dry-run prints to terminal)
-memos-pulse digest --days 1 --dry-run
+vaultpulse digest --days 1 --dry-run
 
 # Test tag-driven rules locally
-memos-pulse test-rule --rule url_clipper --sample-text "Check https://example.com #clip"
+vaultpulse test-rule --rule url_clipper --sample-text "Check https://example.com #clip"
 ```
 
 ### 4. Light-Mode Liquid Glass Frontend

@@ -1,4 +1,4 @@
-# Memos Pulse Configuration
+# VaultPulse Configuration
 # Copy to config.yaml and fill in your instance details.
 # Environment variables prefixed with MEMOS_PULSE_ override these settings.
 

@@ -3,7 +3,7 @@ requires = ["hatchling>=1.25.0"]
 build-backend = "hatchling.build"
 
 [project]
-name = "memos-pulse"
+name = "vaultpulse"
 version = "1.0.0"
 description = "Companion automation & bidirectional Markdown sync engine for Memos (v26.10+ / v26.12+)"
 readme = "README.md"
@@ -46,6 +46,7 @@ dev = [
 ]
 
 [project.scripts]
+vaultpulse = "memos_pulse.cli:app"
 memos-pulse = "memos_pulse.cli:app"
 
 [tool.hatch.build.targets.wheel]

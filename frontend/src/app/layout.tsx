@@ -45,6 +45,9 @@ export default function RootLayout({
 
   return (
     <html lang="en">
+      <head>
+        <title>VaultPulse</title>
+      </head>
       <body className="antialiased">
         <div className="mx-auto flex min-h-screen max-w-7xl flex-col gap-6 px-4 py-6 lg:flex-row lg:px-8">
           <aside className="liquid-glass flex w-full shrink-0 flex-col justify-between rounded-3xl p-5 lg:w-64">
@@ -55,7 +58,7 @@ export default function RootLayout({
                 </div>
                 <div>
                   <h1 className="text-sm font-semibold tracking-tight text-[#1D2129]">
-                    Memos Pulse
+                    VaultPulse
                   </h1>
                   <p className="font-mono text-[11px] text-[#6B7280]">
                     v1.0.0 • 127.0.0.1
@@ -113,7 +116,7 @@ export default function RootLayout({
             <header className="flex flex-wrap items-center justify-between gap-4 px-1">
               <div className="space-y-1">
                 <p className="text-xs font-medium text-[#6B7280]">
-                  Memos Pulse <span className="mx-1.5">/</span>
+                  VaultPulse <span className="mx-1.5">/</span>
                   <span className="text-[#1D2129]">{currentLabel}</span>
                 </p>
                 <div className="inline-flex items-center gap-2 rounded-full border border-slate-200/90 bg-white/75 px-3 py-1 text-[11px] font-medium text-[#1D2129] shadow-sm">

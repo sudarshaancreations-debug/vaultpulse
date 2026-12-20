@@ -20,8 +20,8 @@ from memos_pulse.rules.url_clipper import UrlClipperRule
 from memos_pulse.sync.engine import SyncEngine
 
 app = typer.Typer(
-    name="memos-pulse",
-    help="Companion automation, AI digests, and bidirectional Markdown sync for Memos.",
+    name="vaultpulse",
+    help="VaultPulse — companion automation, AI digests, and bidirectional Markdown sync for Memos.",
     no_args_is_help=True,
 )
 console = Console()
@@ -39,7 +39,7 @@ def serve(
     bind_host = "127.0.0.1"
     bind_port = port or cfg.server.port
     console.print(
-        f"[bold white]Memos Pulse[/] listening on [cyan]http://{bind_host}:{bind_port}[/]"
+        f"[bold white]VaultPulse[/] listening on [cyan]http://{bind_host}:{bind_port}[/]"
     )
     fastapi_app = create_app(cfg)
     uvicorn.run(fastapi_app, host=bind_host, port=bind_port)
