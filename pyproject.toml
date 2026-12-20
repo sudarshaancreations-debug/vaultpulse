@@ -1,0 +1,66 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "memos-pulse"
+version = "1.0.0"
+description = "Companion automation & bidirectional Markdown sync engine for Memos (v26.10+ / v26.12+)"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11"
+authors = [
+  { name = "Memos Pulse Contributors" },
+]
+keywords = ["memos", "obsidian", "markdown", "webhooks", "automation", "digest"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+]
+dependencies = [
+  "fastapi>=0.115.0,<1.0.0",
+  "uvicorn[standard]>=0.32.0,<1.0.0",
+  "httpx>=0.27.2,<1.0.0",
+  "pydantic>=2.9.0,<3.0.0",
+  "pydantic-settings>=2.6.0,<3.0.0",
+  "pyyaml>=6.0.2,<7.0.0",
+  "apscheduler>=3.10.4,<4.0.0",
+  "typer>=0.13.0,<1.0.0",
+  "rich>=13.9.0,<14.0.0",
+  "watchdog>=5.0.0,<7.0.0",
+  "openai>=1.55.0,<2.0.0",
+  "beautifulsoup4>=4.12.3,<5.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.3.0,<9.0.0",
+  "pytest-asyncio>=0.24.0,<1.0.0",
+  "respx>=0.21.1,<1.0.0",
+  "ruff>=0.8.0,<1.0.0",
+]
+
+[project.scripts]
+memos-pulse = "memos_pulse.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/memos_pulse"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+pythonpath = ["src", "."]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501", "B008"]

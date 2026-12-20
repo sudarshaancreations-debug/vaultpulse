@@ -1,0 +1,54 @@
+# Memos Pulse Configuration
+# Copy to config.yaml and fill in your instance details.
+# Environment variables prefixed with MEMOS_PULSE_ override these settings.
+
+memos:
+  base_url: "http://127.0.0.1:5230"
+  access_token: "memos_pat_replace_me"
+  timeout_seconds: 15.0
+  default_space: ""
+
+server:
+  host: "127.0.0.1"
+  port: 8788
+
+webhooks:
+  # Standard Webhooks signing secret (base64-encoded with optional `whsec_` prefix)
+  secret: "whsec_dGVzdC1zZWNyZXQta2V5LWZvci1tZW1vcy1wdWxzZQ=="
+  max_age_seconds: 300
+  deduplicate: true
+
+llm:
+  # Works with Ollama (http://127.0.0.1:11434/v1), Gemini OpenAI-compat, OpenAI, or "fallback"
+  provider: "ollama"
+  base_url: "http://127.0.0.1:11434/v1"
+  api_key: "ollama"
+  model: "llama3.2"
+  temperature: 0.3
+
+digest:
+  enabled: true
+  daily_cron: "0 21 * * *"
+  weekly_cron: "0 20 * * 0"
+  visibility: "PRIVATE"
+  post_back: true
+  digest_tag: "#digest"
+
+sync:
+  enabled: true
+  vault_dir: "~/Documents/Obsidian/Memos"
+  db_path: ".memos-pulse/pulse.db"
+  poll_interval_seconds: 30
+  watch_filesystem: true
+
+rules:
+  url_clipper:
+    enabled: true
+    trigger_tag: "#clip"
+    max_chars: 4000
+    post_comment: true
+  todo_export:
+    enabled: true
+    trigger_tag: "#todo"
+    json_export_path: ".memos-pulse/todos.json"
+    markdown_export_path: ".memos-pulse/todos.md"
