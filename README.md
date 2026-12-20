@@ -18,7 +18,7 @@ Automated AI digests, bidirectional Obsidian/Markdown vault sync with visual con
 ### 1. Backend Setup
 
 ```bash
-git clone https://github.com/<your-username>/vaultpulse.git
+git clone https://github.com/sudarshaancreations-debug/vaultpulse.git
 cd vaultpulse
 python3 -m venv .venv
 source .venv/bin/activate
